@@ -1,0 +1,111 @@
+ 
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Transport Dang</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172b4d}
+header{background:#064e3b;color:white;padding:22px;text-align:center}
+header h2{margin:0}
+.hero{background:linear-gradient(135deg,#047857,#10b981);color:white;padding:35px 20px;text-align:center}
+.container{max-width:850px;margin:auto;padding:20px}
+.card{background:white;border-radius:16px;padding:20px;margin-bottom:18px;box-shadow:0 4px 15px #00000010}
+select,button{width:100%;padding:14px;margin:8px 0;border-radius:10px;font-size:16px;border:1px solid #ddd}
+button{background:#047857;color:white;border:none;font-weight:bold;cursor:pointer}
+.route{padding:15px 0;border-bottom:1px solid #ddd}
+small{color:#64748b}
+footer{text-align:center;background:#064e3b;color:white;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+<h2>🚌 SMART TRANSPORT DANG</h2>
+<p>Digital Transport Information System</p>
+</header>
+
+<section class="hero">
+<h1>स्मार्ट यात्रा, स्मार्ट दाङ</h1>
+<p>Find your route. Plan your journey.</p>
+</section>
+
+<div class="container">
+
+<div class="card">
+<h2>🔍 Find Your Bus</h2>
+
+<label>From / कहाँबाट</label>
+<select id="from">
+<option>Ghorahi</option>
+<option>Tulsipur</option>
+<option>Lamahi</option>
+<option>Bhalubang</option>
+</select>
+
+<label>To / कहाँसम्म</label>
+<select id="to">
+<option>Tulsipur</option>
+<option>Ghorahi</option>
+<option>Lamahi</option>
+<option>Bhalubang</option>
+</select>
+
+<button onclick="searchBus()">Search Transport</button>
+<div id="result"></div>
+</div>
+
+<div class="card">
+<h2>📍 Popular Routes</h2>
+<div class="route">🚌 Ghorahi ↔ Tulsipur</div>
+<div class="route">🚌 Ghorahi ↔ Lamahi</div>
+<div class="route">🚌 Lamahi ↔ Bhalubang</div>
+<div class="route">🚌 Tulsipur ↔ Lamahi</div>
+</div>
+
+<div class="card">
+<h2>📢 Transport Updates</h2>
+<p>Verified transport updates will be available soon.</p>
+</div>
+
+<div class="card">
+<h2>🗺️ Route Map</h2>
+<button onclick="window.open('https://www.google.com/maps/search/Dang+Nepal','_blank')">Open Google Maps</button>
+</div>
+
+<div class="card">
+<h2>☎️ Emergency Contacts</h2>
+<p>Traffic Police: <a href="tel:103">103</a></p>
+<p>Nepal Police: <a href="tel:100">100</a></p>
+</div>
+
+</div>
+
+<footer>
+Smart Transport Dang © 2026
+<p>Connecting Dang Digitally</p>
+</footer>
+
+<script>
+function searchBus(){
+const from=document.getElementById("from").value;
+const to=document.getElementById("to").value;
+const result=document.getElementById("result");
+
+if(from===to){
+result.innerHTML="<p>Please select different locations.</p>";
+return;
+}
+
+result.innerHTML="<h3>🚌 "+from+" → "+to+"</h3>"+
+"<p>Fare: Verification pending</p>"+
+"<p>Departure: Schedule pending</p>"+
+"<p>Live tracking: Coming soon</p>"+
+"<small>Demo version — real transport data is not yet connected.</small>";
+}
+</script>
+
+</body>
+</html>
